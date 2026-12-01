@@ -1,4 +1,3 @@
-
 /* ==========================================
    CONFIGURACIÓN DE SUPABASE
 ========================================== */
@@ -90,8 +89,6 @@ function compressImage(file, maxDimension = 1100, quality = 0.7) {
   });
 }
 
-/* Sube una imagen a Supabase si todavía es base64 */
-
 async function uploadImage(image) {
   if (!image) return "";
 
@@ -102,7 +99,7 @@ async function uploadImage(image) {
   const response = await fetch(image);
   const blob = await response.blob();
 
-  const fileName = `${crypto.randomUUID()}.jpg`;
+  const fileName = ${crypto.randomUUID()}.jpg;
 
   const { error } = await supabaseClient.storage
     .from(BUCKET)
@@ -220,7 +217,7 @@ if (detailImagesInput) {
       }
 
       if (file.size > MAX_IMAGE_SIZE) {
-        alert(`La imagen "${file.name}" supera los 5 MB.`);
+        alert(La imagen "${file.name}" supera los 5 MB.);
         detailImagesInput.value = "";
         return;
       }
@@ -416,13 +413,13 @@ function formatDate(dateString) {
 function getToday() {
   const now = new Date();
 
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  return ${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")};
 }
 
 function sortEvents(list) {
   return [...list].sort((a, b) => {
-    const dateA = `${a.date}T${a.time || "00:00"}`;
-    const dateB = `${b.date}T${b.time || "00:00"}`;
+    const dateA = ${a.date}T${a.time || "00:00"};
+    const dateB = ${b.date}T${b.time || "00:00"};
 
     return dateA.localeCompare(dateB);
   });
@@ -458,7 +455,7 @@ function renderEvents() {
   });
 
   $("eventCount").textContent =
-    `${filtered.length} ${filtered.length === 1 ? "evento" : "eventos"}`;
+    ${filtered.length} ${filtered.length === 1 ? "evento" : "eventos"};
 
   $("emptyMessage").hidden = filtered.length !== 0;
 
@@ -522,7 +519,7 @@ function openDetailsModal(selected) {
   $("detailsModalTitle").textContent = selected.title;
 
   $("detailsModalMeta").textContent =
-    `${formatDate(selected.date)} · ${selected.time} · ${selected.place}`;
+    ${formatDate(selected.date)} · ${selected.time} · ${selected.place};
 
   $("detailsModalDescription").textContent =
     selected.description || "";
@@ -612,7 +609,7 @@ function renderManageEvents() {
         ${event.image ? "<p>🖼️ Tiene imagen principal</p>" : ""}
 
         ${event.detailImages.length
-          ? `<p>🖼️ ${event.detailImages.length} imágenes adicionales</p>`
+          ? <p>🖼️ ${event.detailImages.length} imágenes adicionales</p>
           : ""}
 
         ${event.details ? "<p>✓ Tiene detalles adicionales</p>" : ""}
@@ -641,25 +638,6 @@ function renderManageEvents() {
    INICIO DE SESIÓN CON SUPABASE
 ========================================== */
 
-/* Agregar campo de correo al formulario existente */
-
-const emailInput = document.createElement("input");
-
-emailInput.type = "email";
-emailInput.id = "adminEmail";
-emailInput.placeholder = "Correo del administrador";
-emailInput.autocomplete = "username";
-emailInput.required = true;
-
-const emailLabel = document.createElement("label");
-emailLabel.htmlFor = "adminEmail";
-emailLabel.textContent = "Correo electrónico";
-
-$("loginForm").insertBefore(emailLabel, $("passwordInput"));
-$("loginForm").insertBefore(emailInput, $("passwordInput"));
-
-$("passwordInput").autocomplete = "current-password";
-
 function showLogin() {
   $("adminPanel").hidden = true;
   $("loginPanel").hidden = false;
@@ -668,9 +646,10 @@ function showLogin() {
   $("loginMessage").classList.remove("error");
 
   $("passwordInput").value = "";
+  $("adminEmail").value = "";
 
   $("loginPanel").scrollIntoView({ behavior: "smooth" });
-  emailInput.focus();
+  $("adminEmail").focus();
 }
 
 function showPublicPage() {
@@ -703,7 +682,7 @@ $("backBtn").addEventListener("click", () => {
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  const email = emailInput.value.trim();
+  const email = $("adminEmail").value.trim();
   const password = $("passwordInput").value;
 
   $("loginMessage").textContent = "Iniciando sesión...";
@@ -912,7 +891,7 @@ manageEvents.addEventListener("click", async event => {
 
   if (action === "delete") {
     const confirmed = confirm(
-      `¿Seguro que quieres eliminar "${selected.title}"?`
+      ¿Seguro que quieres eliminar "${selected.title}"?
     );
 
     if (!confirmed) return;
@@ -978,3 +957,57 @@ async function initializePage() {
 }
 
 initializePage();
+
+/* ==========================================
+   GUARDAR OPINIONES EN SUPABASE (NUEVO)
+========================================== */
+
+const opinionForm = document.getElementById("opinionForm");
+
+if (opinionForm) {
+  const opinionText = document.getElementById("opinionText");
+  const opinionCounter = document.getElementById("opinionCounter");
+  const opinionMessage = document.getElementById("opinionMessage");
+  const sendOpinionBtn = document.getElementById("sendOpinionBtn");
+
+  opinionText.addEventListener("input", () => {
+    opinionCounter.textContent = ${opinionText.value.length} / 1500 caracteres;
+  });
+
+  opinionForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const nombre = document.getElementById("opinionName").value.trim();
+    const curso = document.getElementById("opinionCourse").value.trim();
+    const opinion = opinionText.value.trim();
+
+    opinionMessage.classList.remove("error");
+    opinionMessage.textContent = "";
+
+    if (!nombre || opinion.length < 10) {
+      opinionMessage.textContent = "Escribe tu nombre y una opinión de al menos 10 caracteres.";
+      opinionMessage.classList.add("error");
+      return;
+    }
+
+    sendOpinionBtn.disabled = true;
+    sendOpinionBtn.textContent = "Enviando...";
+
+    const { error } = await supabaseClient
+      .from("opiniones")
+      .insert({ nombre, curso, opinion });
+
+    if (error) {
+      console.error("Error guardando opinión:", error);
+      opinionMessage.textContent = "No se pudo enviar la opinión. Intenta de nuevo.";
+      opinionMessage.classList.add("error");
+    } else {
+      opinionForm.reset();
+      opinionCounter.textContent = "0 / 1500 caracteres";
+      opinionMessage.textContent = "¡Gracias! Tu opinión fue registrada correctamente.";
+    }
+
+    sendOpinionBtn.disabled = false;
+    sendOpinionBtn.textContent = "Enviar opinión →";
+  });
+}
