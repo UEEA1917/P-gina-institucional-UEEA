@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opiniones de Estudiantes - Admin</title>
+  <link rel="stylesheet" href="opiniones-admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    /* Estilos para que se vea ordenado */
+    .admin-opiniones { max-width: 1000px; margin: 40px auto; padding: 20px; }
+    .card-opinion { background: white; border-left: 5px solid var(--gold); padding: 20px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #ddd;}
+    .card-opinion.leida { border-left-color: #aaa; opacity: 0.7; }
+    .card-opinion h4 { margin: 0 0 5px 0; color: var(--primary); font-size: 18px; }
+    .card-opinion .meta { font-size: 12px; color: #666; margin-bottom: 10px; }
+    .card-opinion .texto { font-size: 15px; line-height: 1.6; white-space: pre-wrap; }
+    .card-actions { margin-top: 15px; display: flex; gap: 10px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="brand">
+      <img class="logo" src="logo.jpeg" alt="Escudo institucional">
+      <div>
+        <span class="brand-small">UNIDAD EDUCATIVA</span>
+        <strong>ELOY ALFARO</strong>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Volver al Inicio</a>
+      <button class="btn btn-outline" id="logoutBtn" type="button" hidden>Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main class="admin-opiniones">
+    
+    <!-- LOGIN DE ADMINISTRADOR -->
+    <section id="loginPanel" class="login-section" hidden>
+      <form class="login-card" id="loginForm">
+        <span class="eyebrow">ACCESO RESTRINGIDO</span>
+        <h2>Administrador</h2>
+        <p>Ingresa para ver las opiniones de los estudiantes.</p>
+        
+        <label for="adminEmail">Correo</label>
+        <input id="adminEmail" type="email" placeholder="Correo administrador" required>
+        
+        <label for="adminPassword">Contraseña</label>
+        <input id="adminPassword" type="password" placeholder="Contraseña" required>
+        
+        <button class="btn btn-gold btn-full" type="submit">Iniciar sesión</button>
+        <p class="form-note" id="loginMessage" role="status"></p>
+      </form>
+    </section>
+
+    <!-- PANEL DE OPINIONES -->
+    <section id="panelOpiniones" hidden>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Opiniones Recibidas</h2>
+        <button class="btn btn-outline" id="recargarBtn" type="button">🔄 Recargar</button>
+      </div>
+      
+      <div id="listaOpiniones"></div>
+      <p id="sinOpiniones" style="text-align: center; color: #666; margin-top: 30px;" hidden>No hay opiniones todavía.</p>
+    </section>
+
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://bxmqptbasokwpdgozhjo.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_-TmoGNTbptpNhz6tWMBUzw_VHuHavi5";
+    const ADMIN_UID = "5ec62554-ecf3-4b2f-8167-8e7ada4ebd42";
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const $ = id => document.getElementById(id);
+
+    let isAdmin = false;
+
+    // Protección contra inyección de código
+    function escapeHTML(v) {
+      return String(v ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[c]);
+    }
+
+    function formatFecha(iso) {
+      return new Date(iso).toLocaleString("es-EC", {
+        day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    async function cargarOpiniones() {
+      const { data, error } = await supabaseClient
+        .from("opiniones")
+        .select("*")
+        .order("creada_en", { ascending: false });
+
+      if (error) {
+        alert("Error al cargar: " + error.message);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        $("sinOpiniones").hidden = false;
+        $("listaOpiniones").innerHTML = "";
+        return;
+      }
+
+      $("sinOpiniones").hidden = true;
+
+      $("listaOpiniones").innerHTML = data.map(op => `
+        <div class="card-opinion ${op.leida ? 'leida' : ''}">
+          <h4>${escapeHTML(op.nombre)} ${op.curso ? `<small>(${escapeHTML(op.curso)})</small>` : ''}</h4>
+          <div class="meta">📅 ${formatFecha(op.creada_en)} ${op.leida ? '· Leída' : '· <strong>Nueva</strong>'}</div>
+          <div class="texto">${escapeHTML(op.opinion)}</div>
+          <div class="card-actions">
+            ${op.leida ? '' : `<button class="btn-small" onclick="marcarLeida('${op.id}')">Marcar como leída</button>`}
+            <button class="btn-small btn-delete" onclick="borrarOpinion('${op.id}')">Eliminar</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.marcarLeida = async (id) => {
+      await supabaseClient.from("opiniones").update({ leida: true }).eq("id", id);
+      cargarOpiniones();
+    };
+
+    window.borrarOpinion = async (id) => {
+      if (!confirm("¿Seguro que quieres eliminar esta opinión?")) return;
+      await supabaseClient.from("opiniones").delete().eq("id", id);
+      cargarOpiniones();
+    };
+
+    function mostrarLogin() {
+      $("loginPanel").hidden = false;
+      $("panelOpiniones").hidden = true;
+      $("logoutBtn").hidden = true;
+    }
+
+    function mostrarPanel() {
+      $("loginPanel").hidden = true;
+      $("panelOpiniones").hidden = false;
+      $("logoutBtn").hidden = false;
+    }
+
+    // Iniciar Sesión
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("adminEmail").value.trim();
+      const password = $("adminPassword").value;
+      
+      $("loginMessage").textContent = "Iniciando sesión...";
+      $("loginMessage").classList.remove("error");
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        $("loginMessage").textContent = "Credenciales incorrectas.";
+        $("loginMessage").classList.add("error");
+        return;
+      }
+      
+      if (data.user.id !== ADMIN_UID) {
+        await supabaseClient.auth.signOut();
+        $("loginMessage").textContent = "Esta cuenta no tiene permisos.";
+        $("loginMessage").classList.add("error");
+        return;
+      }
+
+      isAdmin = true;
+      $("loginMessage").textContent = "";
+      mostrarPanel();
+      await cargarOpiniones();
+    });
+
+    // Cerrar Sesión
+    $("logoutBtn").addEventListener("click", async () => {
+      await supabaseClient.auth.signOut();
+      isAdmin = false;
+      mostrarLogin();
+    });
+
+    // Recargar
+    $("recargarBtn").addEventListener("click", cargarOpiniones);
+
+    // Verificar si ya hay sesión iniciada
+    async function init() {
+      const { data } = await supabaseClient.auth.getSession();
+      const user = data?.session?.user;
+      if (user && user.id === ADMIN_UID) {
+        isAdmin = true;
+        mostrarPanel();
+        await cargarOpiniones();
+      } else {
+        mostrarLogin();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

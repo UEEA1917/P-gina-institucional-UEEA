@@ -1,0 +1,359 @@
+/* ==========================================
+   ESTILOS EXCLUSIVOS - PÁGINA DE OPINIONES
+========================================== */
+
+:root {
+  --primary: #102a43;
+  --primary-light: #243f5b;
+  --gold: #d6ad55;
+  --background: #f4f7fb;
+  --white: #ffffff;
+  --text: #243447;
+  --muted: #697b8c;
+  --border: #dce4ec;
+  --danger: #b42318;
+  --radius: 16px;
+  --shadow: 0 8px 28px rgba(16, 42, 67, 0.08);
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* CABECERA */
+.header {
+  min-height: 82px;
+  padding: 14px 7%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 14px rgba(16, 42, 67, 0.06);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: white;
+  padding: 2px;
+  border: 2px solid var(--gold);
+}
+
+.brand-small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  color: var(--muted);
+}
+
+.brand strong {
+  display: block;
+  color: var(--primary);
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.nav a:hover {
+  color: #98701f;
+}
+
+/* BOTONES */
+.btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #172b3e;
+}
+
+.btn-gold:hover {
+  background: #e5c475;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  background: #edf2f7;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-small {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--primary);
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-delete {
+  color: var(--danger);
+}
+
+/* LOGIN */
+.login-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 55px 20px 75px;
+  background: #eaf0f6;
+  min-height: 60vh;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 410px;
+  padding: 32px;
+  text-align: center;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.login-card h2 {
+  color: var(--primary);
+  font-size: 29px;
+  margin: 8px 0;
+}
+
+.login-card > p {
+  color: var(--muted);
+  margin: 8px 0;
+}
+
+.login-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  overflow: hidden;
+}
+
+.login-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.login-card label {
+  display: block;
+  margin: 16px 0 7px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font: inherit;
+}
+
+.login-card .btn {
+  margin-top: 20px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #9a762d;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.text-button {
+  display: block;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  text-decoration: underline;
+  padding: 12px 0 0;
+  margin: 12px auto 0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.form-note {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 20px;
+  margin-top: 10px;
+}
+
+.form-note.error {
+  color: var(--danger);
+}
+
+/* PANEL DE OPINIONES */
+.admin-opiniones-wrap {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.card-opinion {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card-opinion.leida {
+  border-left-color: #cbd5e1;
+  opacity: 0.75;
+}
+
+.card-opinion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card-opinion-header h3 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 18px;
+}
+
+.card-opinion-header h3 span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.badge-estado {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.badge-estado.nueva {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.badge-estado.leida {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.card-opinion-fecha {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.card-opinion-texto {
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.card-opinion-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.opiniones-vacio {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--muted);
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .nav { flex-wrap: wrap; gap: 12px; width: 100%; justify-content: space-between; font-size: 13px; }
+  .card-opinion { padding: 18px; }
+  .card-opinion-acciones { flex-direction: column; }
+  .card-opinion-acciones .btn-small { width: 100%; }
+}
