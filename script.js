@@ -99,7 +99,7 @@ async function uploadImage(image) {
   const response = await fetch(image);
   const blob = await response.blob();
 
-  const fileName = ${crypto.randomUUID()}.jpg;
+  const fileName = `${crypto.randomUUID()}.jpg`;
 
   const { error } = await supabaseClient.storage
     .from(BUCKET)
@@ -217,7 +217,7 @@ if (detailImagesInput) {
       }
 
       if (file.size > MAX_IMAGE_SIZE) {
-        alert(La imagen "${file.name}" supera los 5 MB.);
+        alert(`La imagen "${file.name}" supera los 5 MB.`);
         detailImagesInput.value = "";
         return;
       }
@@ -413,13 +413,13 @@ function formatDate(dateString) {
 function getToday() {
   const now = new Date();
 
-  return ${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")};
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
 function sortEvents(list) {
   return [...list].sort((a, b) => {
-    const dateA = ${a.date}T${a.time || "00:00"};
-    const dateB = ${b.date}T${b.time || "00:00"};
+    const dateA = `${a.date}T${a.time || "00:00"}`;
+    const dateB = `${b.date}T${b.time || "00:00"}`;
 
     return dateA.localeCompare(dateB);
   });
@@ -455,7 +455,7 @@ function renderEvents() {
   });
 
   $("eventCount").textContent =
-    ${filtered.length} ${filtered.length === 1 ? "evento" : "eventos"};
+    `${filtered.length} ${filtered.length === 1 ? "evento" : "eventos"}`;
 
   $("emptyMessage").hidden = filtered.length !== 0;
 
@@ -519,7 +519,7 @@ function openDetailsModal(selected) {
   $("detailsModalTitle").textContent = selected.title;
 
   $("detailsModalMeta").textContent =
-    ${formatDate(selected.date)} · ${selected.time} · ${selected.place};
+    `${formatDate(selected.date)} · ${selected.time} · ${selected.place}`;
 
   $("detailsModalDescription").textContent =
     selected.description || "";
@@ -609,7 +609,7 @@ function renderManageEvents() {
         ${event.image ? "<p>🖼️ Tiene imagen principal</p>" : ""}
 
         ${event.detailImages.length
-          ? <p>🖼️ ${event.detailImages.length} imágenes adicionales</p>
+          ? `<p>🖼️ ${event.detailImages.length} imágenes adicionales</p>`
           : ""}
 
         ${event.details ? "<p>✓ Tiene detalles adicionales</p>" : ""}
@@ -891,7 +891,7 @@ manageEvents.addEventListener("click", async event => {
 
   if (action === "delete") {
     const confirmed = confirm(
-      ¿Seguro que quieres eliminar "${selected.title}"?
+      `¿Seguro que quieres eliminar "${selected.title}"?`
     );
 
     if (!confirmed) return;
@@ -971,7 +971,7 @@ if (opinionForm) {
   const sendOpinionBtn = document.getElementById("sendOpinionBtn");
 
   opinionText.addEventListener("input", () => {
-    opinionCounter.textContent = ${opinionText.value.length} / 1500 caracteres;
+    opinionCounter.textContent = `${opinionText.value.length} / 1500 caracteres`;
   });
 
   opinionForm.addEventListener("submit", async (e) => {
