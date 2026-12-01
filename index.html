@@ -130,7 +130,12 @@
           <h2>Administrar eventos</h2>
           <p>Añade, modifica o elimina eventos.</p>
         </div>
-        <button class="btn btn-outline" id="logoutBtn" type="button">Cerrar sesión</button>
+        
+        <!-- BOTONES DE ADMINISTRADOR -->
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="opiniones-admin.html" class="btn btn-gold">Ver opiniones →</a>
+          <button class="btn btn-outline" id="logoutBtn" type="button">Cerrar sesión</button>
+        </div>
       </div>
 
       <form id="eventForm" class="event-form">
@@ -206,10 +211,13 @@
         </div>
         <span class="eyebrow">ACCESO RESTRINGIDO</span>
         <h2>Administrador</h2>
-        <p>Ingresa la contraseña para gestionar los eventos.</p>
+        <p>Ingresa tus credenciales para gestionar los eventos.</p>
+
+        <label for="adminEmail">Correo electrónico</label>
+        <input id="adminEmail" type="email" placeholder="Correo del administrador" autocomplete="username" required>
 
         <label for="passwordInput">Contraseña</label>
-        <input id="passwordInput" type="password" placeholder="Escribe la contraseña" required>
+        <input id="passwordInput" type="password" placeholder="Escribe la contraseña" autocomplete="current-password" required>
 
         <button class="btn btn-gold btn-full" type="submit">Iniciar sesión</button>
         <p class="form-note" id="loginMessage" role="status"></p>
@@ -228,29 +236,19 @@
           nuestra institución.
         </p>
         <p class="opinions-privacy">
-          Tu opinión será enviada al correo institucional y no se publicará
-          en esta página.
+          Tu opinión será revisada por el administrador de la institución y no se publicará en esta página.
         </p>
       </div>
 
-      <form class="opinion-form" id="opinionForm"
-            action="https://formsubmit.co/ueea7359@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Nueva opinión - Unidad Educativa Eloy Alfaro">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-
+      <form class="opinion-form" id="opinionForm">
         <label for="opinionName">Nombre del estudiante</label>
-        <input id="opinionName" name="Nombre del estudiante" type="text"
-               maxlength="80" placeholder="Escribe tu nombre" required>
+        <input id="opinionName" type="text" maxlength="80" placeholder="Escribe tu nombre" required>
 
         <label for="opinionCourse">Curso (opcional)</label>
-        <input id="opinionCourse" name="Curso" type="text"
-               maxlength="40" placeholder="Ej. 3ro BTI">
+        <input id="opinionCourse" type="text" maxlength="40" placeholder="Ej. 3ro BTI">
 
         <label for="opinionText">Tu opinión o sugerencia</label>
-        <textarea id="opinionText" name="Opinión o sugerencia" rows="6"
-                  minlength="10" maxlength="1500"
-                  placeholder="Escribe aquí tu opinión de manera respetuosa..." required></textarea>
+        <textarea id="opinionText" rows="6" minlength="10" maxlength="1500" placeholder="Escribe aquí tu opinión de manera respetuosa..." required></textarea>
 
         <div class="opinion-form-bottom">
           <small id="opinionCounter">0 / 1500 caracteres</small>
